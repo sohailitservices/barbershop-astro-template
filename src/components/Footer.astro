@@ -1,0 +1,76 @@
+---
+import { business } from "../config/business";
+
+const social = business.social || {};
+const socialLinks = [
+  { url: social.instagram, label: "Instagram" },
+  { url: social.facebook, label: "Facebook" },
+  { url: social.tiktok, label: "TikTok" },
+  { url: social.youtube, label: "YouTube" },
+  { url: social.x, label: "X" },
+].filter((s) => !!s.url);
+
+const services = business.services || [];
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-black border-t border-[var(--color-border)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        {business.branding?.logo ? (
+          <img src={business.branding.logo} alt={`${business.name} logo`} width="48" height="48" class="h-12 w-12 object-contain mb-4" />
+        ) : (
+          <div class="h-12 w-12 flex items-center justify-center border border-[var(--color-primary)] text-[var(--color-primary)] font-bold mb-4">{business.name.charAt(0)}</div>
+        )}
+        <div class="heading-condensed text-lg font-bold text-white mb-2">{business.name}</div>
+        {business.footer?.description && <p class="text-sm text-[var(--color-text-secondary)]">{business.footer.description}</p>}
+        {business.description && !business.footer?.description && <p class="text-sm text-[var(--color-text-secondary)]">{business.description}</p>}
+        {socialLinks.length > 0 && (
+          <div class="flex gap-3 mt-4">
+            {socialLinks.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} class="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <h4 class="heading-condensed text-sm font-semibold text-white mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-[var(--color-text-secondary)]">
+          <li><a href="#home" class="hover:text-[var(--color-primary)]">Home</a></li>
+          <li><a href="#about" class="hover:text-[var(--color-primary)]">About Us</a></li>
+          <li><a href="#services" class="hover:text-[var(--color-primary)]">Services</a></li>
+          <li><a href="#barbers" class="hover:text-[var(--color-primary)]">Our Barbers</a></li>
+          <li><a href="#gallery" class="hover:text-[var(--color-primary)]">Gallery</a></li>
+          <li><a href="#contact" class="hover:text-[var(--color-primary)]">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="heading-condensed text-sm font-semibold text-white mb-4">Services</h4>
+        <ul class="space-y-2 text-sm text-[var(--color-text-secondary)]">
+          {services.map((s) => (
+            <li><a href="#services" class="hover:text-[var(--color-primary)]">{s.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="heading-condensed text-sm font-semibold text-white mb-4">Contact Us</h4>
+        <ul class="space-y-2 text-sm text-[var(--color-text-secondary)]">
+          {business.contact?.address && <li>{business.contact.address}</li>}
+          {business.contact?.phone && <li><a href={`tel:${business.contact.phone.replace(/\s/g, "")}`} class="hover:text-[var(--color-primary)]">{business.contact.phone}</a></li>}
+          {business.contact?.email && <li><a href={`mailto:${business.contact.email}`} class="hover:text-[var(--color-primary)]">{business.contact.email}</a></li>}
+          {business.hours && business.hours.length > 0 && <li>{business.hours[0].day}–{business.hours[business.hours.length-1].day}: {business.hours[0].hours}</li>}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-[var(--color-border)] text-center text-xs text-[var(--color-text-secondary)]">
+      &copy; {year} {business.name}. All Rights Reserved.
+    </div>
+  </div>
+</footer>

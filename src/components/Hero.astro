@@ -1,0 +1,61 @@
+---
+import { business } from "../config/business";
+import { whatsappUrl } from "../lib/whatsapp";
+
+const hero = business.hero || {};
+const waUrl = whatsappUrl();
+const img = hero.image;
+const hasImg = !!img;
+---
+
+<section id="home" class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div>
+        {hero.eyebrow && (
+          <p class="text-xs md:text-sm tracking-[0.3em] text-[var(--color-primary)] font-semibold mb-4">{hero.eyebrow}</p>
+        )}
+        {hero.heading && (
+          <h1 class="heading-condensed text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[0.95] text-white">
+            {hero.heading}
+          </h1>
+        )}
+        {hero.description && (
+          <p class="mt-6 text-base md:text-lg text-[var(--color-text-secondary)] max-w-xl">{hero.description}</p>
+        )}
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={waUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[var(--color-primary)] hover:bg-[var(--color-accent)] text-black font-semibold px-6 py-3.5 rounded transition-colors">
+            {hero.primaryButtonLabel || "BOOK APPOINTMENT"}
+          </a>
+          {hero.secondaryButtonLabel && (
+            <a href="#services" class="inline-flex items-center gap-2 border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-black font-semibold px-6 py-3.5 rounded transition-colors">
+              {hero.secondaryButtonLabel}
+            </a>
+          )}
+        </div>
+        {hero.rating && (
+          <div class="mt-8 flex items-center gap-3">
+            <div class="text-[var(--color-primary)] text-lg tracking-widest">★★★★★</div>
+            <div class="text-sm text-[var(--color-text-secondary)]">
+              <span class="text-white font-semibold">{hero.rating.value}</span> ({hero.rating.count})
+            </div>
+          </div>
+        )}
+        <p class="mt-6 text-xs text-[var(--color-text-secondary)]">
+          Appointments are confirmed directly by the business through WhatsApp.
+        </p>
+      </div>
+
+      <div class="relative">
+        {hasImg ? (
+          <div class="relative aspect-[4/5] md:aspect-[3/4] rounded overflow-hidden border border-[var(--color-border)]">
+            <img src={img} alt={hero.imageAlt || `${business.name} hero`} width="900" height="1200" fetchpriority="high" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/70 via-transparent to-transparent"></div>
+          </div>
+        ) : (
+          <div class="aspect-[4/5] rounded bg-[var(--color-bg-secondary)] border border-[var(--color-border)]"></div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

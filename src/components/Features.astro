@@ -1,0 +1,48 @@
+---
+import { business } from "../config/business";
+
+const features = business.features || [];
+
+function iconSvg(name?: string): string {
+  switch (name) {
+    case "scissors":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 6l12 12M18 6L6 18M4 4l4 4M16 16l4 4"/>';
+    case "bottle":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3h6v3l2 3v9a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-3V3zM9 12h6"/>';
+    case "sparkle":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>';
+    case "star":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9L12 16.9 6.8 19.3l1-5.9L3.5 9.2l5.9-.9L12 3z"/>';
+    case "razor":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 20l8-8m0 0l8-8M12 12l4 4"/>';
+    case "towel":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16v4a4 4 0 01-4 4H8a4 4 0 01-4-4V6zM8 14v6M16 14v6"/>';
+    case "design":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 20L20 4M14 4h6v6"/>';
+    case "wash":
+      return '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3c-3 4-6 7-6 10a6 6 0 0012 0c0-3-3-6-6-10z"/>';
+    default:
+      return '<circle cx="12" cy="12" r="9" stroke-width="1.8"/>';
+  }
+}
+---
+
+{features.length > 0 && (
+  <section class="border-y border-[var(--color-border)] bg-[var(--color-bg-secondary)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {features.map((f) => (
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-11 h-11 rounded-full border border-[var(--color-primary)] flex items-center justify-center text-[var(--color-primary)]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" set:html={iconSvg(f.icon)} />
+            </div>
+            <div>
+              <h3 class="heading-condensed text-sm font-semibold text-white">{f.title}</h3>
+              {f.description && <p class="text-xs text-[var(--color-text-secondary)] mt-1">{f.description}</p>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

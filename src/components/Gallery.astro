@@ -1,0 +1,30 @@
+---
+import { business } from "../config/business";
+
+const gallery = business.gallery || [];
+---
+
+{gallery.length > 0 && (
+  <section id="gallery" class="py-16 md:py-24 bg-[var(--color-bg-secondary)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <p class="text-xs tracking-[0.3em] text-[var(--color-primary)] font-semibold mb-3">GALLERY</p>
+        <h2 class="heading-condensed text-3xl md:text-5xl font-bold text-white">Our Work</h2>
+        <p class="mt-4 text-[var(--color-text-secondary)] max-w-2xl mx-auto">Haircuts, beard styles and transformations.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+        {gallery.map((g) => (
+          <button type="button" data-gallery-src={g.src} data-gallery-alt={g.alt || ""} class="relative aspect-square overflow-hidden rounded border border-[var(--color-border)] group cursor-pointer">
+            <img src={g.src} alt={g.alt || "Gallery image"} width="400" height="400" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="gallery-lightbox" aria-hidden="true">
+      <button class="close" aria-label="Close">&times;</button>
+      <img src="" alt="" />
+    </div>
+  </section>
+)}
